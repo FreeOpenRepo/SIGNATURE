@@ -12,6 +12,8 @@ RUN dotnet publish "signature-api.csproj" -c Release -o /app/publish /p:UseAppHo
 FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS final
 WORKDIR /app
 COPY --from=build /app/publish .
-ENV ASPNETCORE_URLS=http://+:5070
+ENV ASPNETCORE_URLS=http://0.0.0.0:5070
+ENV ASPNETCORE_HTTP_PORTS=5070
 EXPOSE 5070
 ENTRYPOINT ["dotnet", "signature-api.dll"]
+
