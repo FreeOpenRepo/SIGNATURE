@@ -75,9 +75,9 @@ export default function Home() {
             gap: '4px'
           }}>
             {[
-              { role: 'EnvelopeOwner' as const, label: 'Envelope Owner', icon: FileSignature, color: 'var(--accent-cyan)' },
-              { role: 'SignerRecipient' as const, label: 'Signer Recipient', icon: PenTool, color: 'var(--accent-emerald)' },
-              { role: 'Auditor' as const, label: 'Auditor & Hash Chain', icon: ShieldCheck, color: 'var(--accent-purple)' },
+              { role: 'EnvelopeOwner' as const, label: 'ผู้สร้างชุดเอกสาร (Envelope Owner)', icon: FileSignature, color: 'var(--accent-cyan)' },
+              { role: 'SignerRecipient' as const, label: 'ผู้ลงนามเอกสาร (Signer Recipient)', icon: PenTool, color: 'var(--accent-emerald)' },
+              { role: 'Auditor' as const, label: 'ผู้ตรวจสอบสายโซ่แฮช (Auditor)', icon: ShieldCheck, color: 'var(--accent-purple)' },
             ].map(tab => {
               const Icon = tab.icon;
               const isActive = activeRole === tab.role;
@@ -136,3 +136,4 @@ export default function Home() {
     </main>
   );
 }
+

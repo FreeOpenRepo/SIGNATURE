@@ -1,4 +1,4 @@
-import { showSuccess, showError, showInfo, showWarning, showConfirm } from '@/lib/swal';
+import { showSuccess, showError, showInfo, showWarning, showยืนยัน } from '@/lib/swal';
 'use client';
 
 import React, { useState, useEffect } from 'react';
@@ -138,7 +138,7 @@ export default function AuditorView() {
             </div>
           )}
 
-          {/* Block-by-Block Cryptographic Hash Chain Table */}
+          {/* Block-by-Block สายโซ่แฮชความปลอดภัยขั้นสูง Table */}
           <div className="glass-panel" style={{ padding: '24px' }}>
             <h2 style={{ fontSize: '1.25rem', fontWeight: 700, marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '8px' }}>
               <LinkIcon style={{ width: 18, height: 18, color: 'var(--accent-cyan)' }} />
@@ -194,4 +194,5 @@ export default function AuditorView() {
     </div>
   );
 }
+
 

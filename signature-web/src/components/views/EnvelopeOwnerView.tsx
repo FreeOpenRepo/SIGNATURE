@@ -1,4 +1,4 @@
-import { showSuccess, showError, showInfo, showWarning, showConfirm } from '@/lib/swal';
+import { showSuccess, showError, showInfo, showWarning, showยืนยัน } from '@/lib/swal';
 'use client';
 
 import React, { useState, useEffect } from 'react';
@@ -94,7 +94,7 @@ export default function EnvelopeOwnerView() {
         </div>
 
         <button onClick={() => setIsNewOpen(true)} className="btn-primary" style={{ fontSize: '0.9rem' }}>
-          <Plus style={{ width: 16, height: 16 }} /> Create New Envelope
+          <Plus style={{ width: 16, height: 16 }} /> สร้างชุดเอกสารขอลงนาม
         </button>
       </div>
 
@@ -223,7 +223,7 @@ export default function EnvelopeOwnerView() {
         <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.85)', backdropFilter: 'blur(8px)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 60, padding: '16px' }}>
           <div className="glass-panel" style={{ maxWidth: '560px', width: '100%', padding: '24px' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
-              <h3 style={{ fontSize: '1.25rem', fontWeight: 800 }}>Create New E-Signature Envelope</h3>
+              <h3 style={{ fontSize: '1.25rem', fontWeight: 800 }}>สร้างใหม่ E-Signature Envelope</h3>
               <button onClick={() => setIsNewOpen(false)} style={{ background: 'none', border: 'none', color: 'var(--text-secondary)', cursor: 'pointer' }}>
                 <X style={{ width: 22, height: 22 }} />
               </button>
@@ -300,7 +300,7 @@ export default function EnvelopeOwnerView() {
               </div>
 
               <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px', marginTop: '6px' }}>
-                <button type="button" onClick={() => setIsNewOpen(false)} className="btn-secondary">Cancel</button>
+                <button type="button" onClick={() => setIsNewOpen(false)} className="btn-secondary">ยกเลิก</button>
                 <button type="submit" disabled={isCreating} className="btn-primary">
                   {isCreating ? 'Creating...' : 'Create Envelope (DRAFT)'}
                 </button>
@@ -312,4 +312,5 @@ export default function EnvelopeOwnerView() {
     </div>
   );
 }
+
 

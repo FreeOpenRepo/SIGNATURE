@@ -1,4 +1,4 @@
-import { showSuccess, showError, showInfo, showWarning, showConfirm } from '@/lib/swal';
+import { showSuccess, showError, showInfo, showWarning, showยืนยัน } from '@/lib/swal';
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
@@ -173,12 +173,12 @@ export default function SignerRecipientView() {
                   }}
                 >
                   <div>#{s.signerOrder}: {s.fullName}</div>
-                  <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>Status: {s.status}</div>
+                  <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>สถานะ: {s.status}</div>
                 </button>
               ))}
             </div>
 
-            {/* Status Warning */}
+            {/* สถานะ Warning */}
             {selectedEnv.status === 'COMPLETED' && (
               <div style={{ padding: '12px 16px', borderRadius: '10px', background: 'rgba(16,185,129,0.15)', border: '1px solid rgba(16,185,129,0.3)', display: 'flex', alignItems: 'center', gap: '10px', color: '#34d399', fontSize: '0.85rem' }}>
                 <ShieldCheck style={{ width: 20, height: 20 }} />
@@ -237,4 +237,5 @@ export default function SignerRecipientView() {
     </div>
   );
 }
+
 
