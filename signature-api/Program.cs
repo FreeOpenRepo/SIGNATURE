@@ -4,6 +4,7 @@ using signature_api.Models;
 using signature_api.Services;
 
 var builder = WebApplication.CreateBuilder(args);
+builder.WebHost.UseUrls("http://0.0.0.0:5070");
 
 // Add OpenApi
 builder.Services.AddOpenApi();
@@ -194,3 +195,4 @@ public record CreateEnvelopeDto(
 
 public record SignerInputDto(string FullName, string Email, string? RoleTitle, double CoordX, double CoordY);
 public record ApplySignDto(int SignerId, string? SignatureImageBase64, string? SignerIpAddress);
+
