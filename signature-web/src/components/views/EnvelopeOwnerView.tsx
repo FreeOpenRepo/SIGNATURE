@@ -1,3 +1,4 @@
+import { showSuccess, showError, showInfo, showWarning, showConfirm } from '@/lib/swal';
 'use client';
 
 import React, { useState, useEffect } from 'react';
@@ -57,7 +58,7 @@ export default function EnvelopeOwnerView() {
       setSelectedEnv(created);
       confetti({ particleCount: 50, spread: 60 });
     } catch (err: any) {
-      alert('Creation failed: ' + err.message);
+      showInfo('แจ้งเตือนระบบ', 'Creation failed: ' + err.message);
     } finally {
       setIsCreating(false);
     }
@@ -70,9 +71,9 @@ export default function EnvelopeOwnerView() {
       setSelectedEnv(updated);
       await loadEnvelopes();
       confetti({ particleCount: 60, spread: 70, origin: { y: 0.6 } });
-      alert(`Envelope ${updated.envelopeCode} sent! Genesis block generated and dispatched to ${updated.signers[0].fullName}.`);
+      showInfo('แจ้งเตือนระบบ', `Envelope ${updated.envelopeCode} sent! Genesis block generated and dispatched to ${updated.signers[0].fullName}.`);
     } catch (err: any) {
-      alert('Sending failed: ' + err.message);
+      showInfo('แจ้งเตือนระบบ', 'Sending failed: ' + err.message);
     } finally {
       setIsSending(false);
     }
@@ -311,3 +312,4 @@ export default function EnvelopeOwnerView() {
     </div>
   );
 }
+

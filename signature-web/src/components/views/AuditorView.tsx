@@ -1,3 +1,4 @@
+import { showSuccess, showError, showInfo, showWarning, showConfirm } from '@/lib/swal';
 'use client';
 
 import React, { useState, useEffect } from 'react';
@@ -30,7 +31,7 @@ export default function AuditorView() {
       const res = await fetchAuditTrail(id);
       setAuditResult(res);
     } catch (err: any) {
-      alert('Audit load failed: ' + err.message);
+      showInfo('แจ้งเตือนระบบ', 'Audit load failed: ' + err.message);
     } finally {
       setLoading(false);
     }
@@ -193,3 +194,4 @@ export default function AuditorView() {
     </div>
   );
 }
+

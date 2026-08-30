@@ -1,3 +1,4 @@
+import { showSuccess, showError, showInfo, showWarning, showConfirm } from '@/lib/swal';
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
@@ -79,12 +80,12 @@ export default function SignerRecipientView() {
       confetti({ particleCount: 70, spread: 80, origin: { y: 0.6 } });
 
       if (updated.status === 'COMPLETED') {
-        alert(`🎉 Document Complete! All parties signed. Certificate of completion appended and sealed with WORM Object Lock.`);
+        showInfo('แจ้งเตือนระบบ', `🎉 Document Complete! All parties signed. Certificate of completion appended and sealed with WORM Object Lock.`);
       } else {
-        alert(`Signature accepted! Hash appended to audit trail. Routed to next signer.`);
+        showInfo('แจ้งเตือนระบบ', `Signature accepted! Hash appended to audit trail. Routed to next signer.`);
       }
     } catch (err: any) {
-      alert('Signing failed: ' + err.message);
+      showInfo('แจ้งเตือนระบบ', 'Signing failed: ' + err.message);
     } finally {
       setIsSigning(false);
     }
@@ -236,3 +237,4 @@ export default function SignerRecipientView() {
     </div>
   );
 }
+
