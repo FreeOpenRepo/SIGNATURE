@@ -41,11 +41,25 @@ builder.Services.AddScoped<EnvelopeService>();
 var app = builder.Build();
 
 // Ensure Database is Created
-using (var scope = app.Services.CreateScope())
+app.Lifetime.ApplicationStarted.Register(async () =>
 {
-    var db = scope.ServiceProvider.GetRequiredService<SignatureDbContext>();
-    db.Database.EnsureCreated();
-}
+    for (int i = 0; i < 5; i++)
+    {
+        try
+        {
+            using var scope = app.Services.CreateScope();
+            var db = scope.ServiceProvider.GetRequiredService<SignatureDbContext>();
+            await db.Database.EnsureCreatedAsync();
+            app.Logger.LogInformation("SIGNATURE Database connected and verified successfully.");
+            break;
+        }
+        catch (Exception ex)
+        {
+            app.Logger.LogWarning("SIGNATURE DB initialization attempt {Attempt} failed: {Message}. Retrying...", i + 1, ex.Message);
+            await Task.Delay(2000);
+        }
+    }
+});
 
 app.UseCors();
 
@@ -195,4 +209,5 @@ public record CreateEnvelopeDto(
 
 public record SignerInputDto(string FullName, string Email, string? RoleTitle, double CoordX, double CoordY);
 public record ApplySignDto(int SignerId, string? SignatureImageBase64, string? SignerIpAddress);
+
 
